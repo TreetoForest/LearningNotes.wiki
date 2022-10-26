@@ -19,4 +19,6 @@ xx <- compareCluster(gc,
                      ont= "BP")
 dotplot(xx, showCategory=5, includeAll=FALSE)`
 
+![3e83f64e0dc1da2073ea15043ee39f78](https://user-images.githubusercontent.com/92903064/198008296-b1910cf5-2d27-445d-82cf-a6859a5d13e3.png)
+
 
