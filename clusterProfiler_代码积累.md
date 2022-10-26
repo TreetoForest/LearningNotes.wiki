@@ -22,3 +22,8 @@ dotplot(xx, showCategory=5, includeAll=FALSE)`
 ![3e83f64e0dc1da2073ea15043ee39f78](https://user-images.githubusercontent.com/92903064/198008296-b1910cf5-2d27-445d-82cf-a6859a5d13e3.png)
 
 
+## compareCluster结果继续挑选特定的go term展示
+https://mp.weixin.qq.com/s/ChjUQq2GyK1D0hrHuuC_tg
+
+
+
