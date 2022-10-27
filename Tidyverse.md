@@ -67,4 +67,21 @@ reader 支持 7 中文本格式，但是常用的读取命令主要有如下三�
 ## 分列：separate
 
 
+# 删除数据集中指定的行或列
 
+删除第1到10行：df[-c(1:10), ]
+删除第5到10列：df[ ,-c(5:10)]
+
+按名字删除
+无论行列，可以找出对应索引或构造相同长度TRUE/FALSE的向量，把不需要的行/列删除
+
+`-which(colnames(df) %in% c("a","b"))`
+`-grep("a|b",colnames(df)`
+
+`T/F vector`
+`!colnames(df) %in% c("a","b")`
+`!grepl("a|b", colnames(df))`
+`————————————————`
+
+`subset(df, select=-c(a,b))`
+`dplyr::select(df, -c(a,b))`
