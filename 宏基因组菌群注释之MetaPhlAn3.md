@@ -88,31 +88,39 @@ Metaphlan 3是基于ChocoPhlAn3数据库的物种marker序列进行菌群注释�
 # 使用
 
 `#单端数据`
+
 `metaphlan metagenome.fastq --input_type fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 -o profiled_metagenome.txt`
 
 `#双端数据（并不使用双端信息）`
+
 `metaphlan metagenome_1.fastq,metagenome_2.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt`
 
 `#先bowtie2进行数据库比对，然后使用metaphlan进行菌群注释`
+
 `bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 -U metagenome.fastq`
 `metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt`
 
 `#估计宏基因组中未知微生物（数据库外的物种）`
+
 `metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 -nproc 5 --input_type fastq --unknown_estimation -o profiled_metagenome.txt`
 
 `#合并多个宏基因组样本菌群注释结果,仅当使用相同版本的 MetaPhlAn 数据库执行分析时，才能合并输出文件。`
+
 `merge_metaphlan_tables.py metaphlan_output1.txt metaphlan_output2.txt metaphlan_output3.txt > output/merged_abundance_table.txt`
 `merge_metaphlan_tables.py metaphlan_output*.txt > output/merged_abundance_table.txt`
 
 `#计算UniFrac距离矩阵，相关脚本在/usr/local/lib/python3.8/dist-packages/metaphlan/utils`
+
 `#安装R`
 `#sudo apt install r-base-core`
 `#安装R包`
 `#install.packages('vegan')`
 `#install.packages('rbiom')`
 `#install.packages('ape')`
+
 `#加权`
 `Rscript calculate_unifrac.R merged_abundance_table.txt mpa_v30_CHOCOPhlAn_201901_species_tree.nwk unifrac_merged_mpa3_profiles.tsv`
+
 `#非加权`
 `Rscript calculate_unifrac.R merged_abundance_table.txt mpa_v30_CHOCOPhlAn_201901_species_tree.nwk unifrac_merged_mpa3_profiles.tsv unweighted`
 
